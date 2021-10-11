@@ -98,7 +98,10 @@ spec:
 ```
 # kubectl apply -f ./deploy.yml 
 deployment.extensions/super-front created
+PS:kubectl apply -f nginx-deploymen.yml --record ：--record,标识来写入在资源注释`kubernetes.io/change-cause`中来执行命令。
 ```
+
+
 
 
 
@@ -110,7 +113,32 @@ NAME          READY   UP-TO-DATE   AVAILABLE   AGE
 super-front   1/1     1            1           4m28s
 ```
 
+**查看deployment 版本历史及回滚**
 
+```
+kubectl rollout status deployment/tcloud-yunjing-srv -n tce
+deployment "tcloud-yunjing-srv" successfully rolled out
+
+kubectl rollout history deployment/tcloud-yunjing-srv -n tce
+deployment.apps/tcloud-yunjing-srv 
+REVISION  CHANGE-CAUSE #在record上面开启可以写明原因
+8         <none>
+9         <none>
+10        <none>
+kubectl rollout undo deployment/tcloud-yunjing-srv -n tce --to-revision=9 RS名字是原先的名字，pod不是原先的pod
+kubectl scale deployment tcloud-yunjing-srv -n tce --replicas=4
+```
+
+**查看RS版本与deployment及pod的关系**
+
+```
+kubectl get rs -n tce 
+
+tcloud-yunjing-vul-5c8cf844b7                              1         1         1       21d
+tcloud-yunjing-vul-7dbb89b6df                              0         0         0       122d
+tcloud-yunjing-vul-b46994665                               0         0         0       122d
+
+```
 
 **查看对应的pod**
 
@@ -118,6 +146,8 @@ super-front   1/1     1            1           4m28s
 # kubectl get po -n pg-allen -l app=super-front
 NAME                           READY   STATUS              RESTARTS   AGE
 super-front-5788dc997d-k8prp   0/1     ContainerCreating   0          10s
+
+如果服务探针是liveness prod是正常运行的-running状态，及将就版本的pod给删除掉
 ```
 
 
