@@ -15,6 +15,7 @@ Kubernetes将设置pod的部署规则的对象称为工作负载（workload）�
 ### 1. Deployment基本操作
 
 Kubernetes Deployment是用于部署无状态应用。在实践中，我们开发的**绝大部分应用都属于无状态应用**，因此Deployment也是五类工作负载中最常用的。
+（滚动部署-deployment（deployment控制replicationset（v1,v2,v3）-pod）---创建的RS是后面加了一个随机的字符串，pod-template-hash作为种子）
 
 作为示例，我们来创建一个``deployment``。
 
